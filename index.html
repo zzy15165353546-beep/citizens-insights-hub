@@ -1,0 +1,754 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Human & Citizens Insights Hub - 智能市民服务与洞察中枢</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Noto+Sans+SC:wght@300;400;500;600;700&display=swap" rel="stylesheet">    <link href="
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', 'Noto Sans SC', sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f766e 100%);
+            min-height: 100vh;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .agent-card {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .agent-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+        .section-header {
+            background: linear-gradient(90deg, rgba(20, 184, 166, 0.2) 0%, transparent 100%);
+        }
+        .tab-btn.active {
+            background: linear-gradient(135deg, #14b8a6 0%, #0d9488 100%);
+            color: white;
+        }
+        .detail-panel {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+        }
+        .detail-panel.open {
+            max-height: 2000px;
+        }
+        .stat-number {
+            background: linear-gradient(135deg, #14b8a6 0%, #2dd4bf 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="text-gray-100">
+    <header class="relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-r from-teal-900/50 to-slate-900/50"></div>
+        <div class="relative max-w-7xl mx-auto px-4 py-12">
+            <div class="flex items-center gap-4 mb-4">
+                <div class="w-12 h-12 bg-teal-500 rounded-xl flex items-center justify-center">
+                    <i class="fas fa-city text-2xl text-white"></i>
+                </div>
+                <div>
+                    <h1 class="text-3xl font-bold">Digital Human & Citizens Insights Hub</h1>
+                    <p class="text-teal-400">智能市民服务与洞察中枢</p>
+                </div>
+            </div>
+            <p class="text-gray-400 max-w-3xl">面向市民服务全链路的智能服务与洞察中枢：前端负责受理与答复，中间负责推荐、流转和跟踪，后端负责分析反馈、识别问题模式并生成管理洞察</p>
+        </div>
+    </header>
+
+    <nav class="sticky top-0 z-50 bg-slate-900/90 backdrop-blur-md border-b border-gray-700">
+        <div class="max-w-7xl mx-auto px-4">
+            <div class="flex gap-2 py-3 overflow-x-auto">
+                <button class="tab-btn active px-6 py-2 rounded-full text-sm font-medium transition-all whitespace-nowrap" onclick="showTab('overview')">全景概览</button>
+                <button class="tab-btn px-6 py-2 rounded-full text-sm font-medium transition-all whitespace-nowrap bg-gray-800 hover:bg-gray-700" onclick="showTab('agents')">智能体详解</button>
+                <button class="tab-btn px-6 py-2 rounded-full text-sm font-medium transition-all whitespace-nowrap bg-gray-800 hover:bg-gray-700" onclick="showTab('flow')">业务流程</button>
+                <button class="tab-btn px-6 py-2 rounded-full text-sm font-medium transition-all whitespace-nowrap bg-gray-800 hover:bg-gray-700" onclick="showTab('data')">数据与价值</button>
+                <button class="tab-btn px-6 py-2 rounded-full text-sm font-medium transition-all whitespace-nowrap bg-gray-800 hover:bg-gray-700" onclick="showTab('implementation')">实施要点</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto px-4 py-8">
+        <div id="overview" class="tab-content">
+            <section class="mb-12">
+                <h2 class="text-2xl font-bold mb-6 flex items-center gap-3">
+                    <span class="w-8 h-8 bg-teal-500 rounded-lg flex items-center justify-center text-sm">01</span>
+                    核心定位
+                </h2>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="glass-card rounded-2xl p-6">
+                        <div class="w-14 h-14 bg-blue-500/20 rounded-xl flex items-center justify-center mb-4">
+                            <i class="fas fa-headset text-2xl text-blue-400"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold mb-2">智能客服</h3>
+                        <p class="text-gray-400 text-sm">多渠道统一接入，AI 自动理解市民诉求，提供 7×24 小时智能咨询服务</p>
+                    </div>
+                    <div class="glass-card rounded-2xl p-6">
+                        <div class="w-14 h-14 bg-purple-500/20 rounded-xl flex items-center justify-center mb-4">
+                            <i class="fas fa-ticket-alt text-2xl text-purple-400"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold mb-2">智能工单</h3>
+                        <p class="text-gray-400 text-sm">自动分类、智能分派、全程跟踪，让市民诉求有迹可循、有果可追</p>
+                    </div>
+                    <div class="glass-card rounded-2xl p-6">
+                        <div class="w-14 h-14 bg-orange-500/20 rounded-xl flex items-center justify-center mb-4">
+                            <i class="fas fa-chart-line text-2xl text-orange-400"></i>
+                        </div>
+                        <h3 class="text-lg font-semibold mb-2">智能运营分析</h3>
+                        <p class="text-gray-400 text-sm">从海量交互数据中挖掘洞察，识别问题模式，支撑管理决策</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="mb-12">
+                <h2 class="text-2xl font-bold mb-6 flex items-center gap-3">
+                    <span class="w-8 h-8 bg-teal-500 rounded-lg flex items-center justify-center text-sm">02</span>
+                    解决的痛点
+                </h2>
+                <div class="glass-card rounded-2xl p-8">
+                    <div class="grid md:grid-cols-2 gap-8">
+                        <div>
+                            <h3 class="text-red-400 font-semibold mb-4"><i class="fas fa-times-circle mr-2"></i>传统痛点</h3>
+                            <ul class="space-y-3 text-gray-400 text-sm">
+                                <li><i class="fas fa-circle text-xs mr-2 text-red-400"></i>渠道分散，各自独立，数据孤岛</li>
+                                <li><i class="fas fa-circle text-xs mr-2 text-red-400"></i>相似问题反复回答，人工压力大</li>
+                                <li><i class="fas fa-circle text-xs mr-2 text-red-400"></i>市民不知道该找哪个部门</li>
+                                <li><i class="fas fa-circle text-xs mr-2 text-red-400"></i>工单受理后缺少透明度，体验差</li>
+                                <li><i class="fas fa-circle text-xs mr-2 text-red-400"></i>交互记录难以转化为管理洞察</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <h3 class="text-teal-400 font-semibold mb-4"><i class="fas fa-check-circle mr-2"></i>解决方案</h3>
+                            <ul class="space-y-3 text-gray-400 text-sm">
+                                <li><i class="fas fa-arrow-right text-xs mr-2 text-teal-400"></i>统一门户，多渠道接入，一致体验</li>
+                                <li><i class="fas fa-arrow-right text-xs mr-2 text-teal-400"></i>AI 自动处理常见问题</li>
+                                <li><i class="fas fa-arrow-right text-xs mr-2 text-teal-400"></i>智能路由，精准分流到正确部门</li>
+                                <li><i class="fas fa-arrow-right text-xs mr-2 text-teal-400"></i>全程可视，实时状态跟踪</li>
+                                <li><i class="fas fa-arrow-right text-xs mr-2 text-teal-400"></i>100% 交互分析，自动生成洞察</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="mb-12">
+                <h2 class="text-2xl font-bold mb-6 flex items-center gap-3">
+                    <span class="w-8 h-8 bg-teal-500 rounded-lg flex items-center justify-center text-sm">03</span>
+                    四大能力域
+                </h2>
+                <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+                    <div class="glass-card rounded-xl p-6 border-l-4 border-blue-500">
+                        <div class="text-3xl font-bold text-blue-400 mb-2">01</div>
+                        <h3 class="font-semibold mb-2">咨询受理与分类</h3>
+                        <p class="text-sm text-gray-400">Inquiry Intake & Classification</p>
+                        <div class="mt-4 text-xs text-gray-500"><i class="fas fa-robot mr-1"></i>4 个智能体</div>
+                    </div>
+                    <div class="glass-card rounded-xl p-6 border-l-4 border-green-500">
+                        <div class="text-3xl font-bold text-green-400 mb-2">02</div>
+                        <h3 class="font-semibold mb-2">智能咨询与答复</h3>
+                        <p class="text-sm text-gray-400">Smart Advisory & Response</p>
+                        <div class="mt-4 text-xs text-gray-500"><i class="fas fa-robot mr-1"></i>3 个智能体</div>
+                    </div>
+                    <div class="glass-card rounded-xl p-6 border-l-4 border-purple-500">
+                        <div class="text-3xl font-bold text-purple-400 mb-2">03</div>
+                        <h3 class="font-semibold mb-2">主动支持与跟踪</h3>
+                        <p class="text-sm text-gray-400">Proactive Support & Tracking</p>
+                        <div class="mt-4 text-xs text-gray-500"><i class="fas fa-robot mr-1"></i>3 个智能体</div>
+                    </div>
+                    <div class="glass-card rounded-xl p-6 border-l-4 border-orange-500">
+                        <div class="text-3xl font-bold text-orange-400 mb-2">04</div>
+                        <h3 class="font-semibold mb-2">反馈与洞察生成</h3>
+                        <p class="text-sm text-gray-400">Feedback & Insights</p>
+                        <div class="mt-4 text-xs text-gray-500"><i class="fas fa-robot mr-1"></i>2 个智能体</div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div id="agents" class="tab-content hidden">
+            <section class="mb-8">
+                <div class="section-header rounded-t-xl p-4 border-l-4 border-blue-500">
+                    <h2 class="text-xl font-bold flex items-center gap-3"><i class="fas fa-inbox text-blue-400"></i>咨询受理与分类 <span class="text-sm font-normal text-gray-400">Inquiry Intake & Classification</span></h2>
+                    <p class="text-gray-400 text-sm mt-1 ml-8">前台受理层：听懂问题、分对类、找到画像</p>
+                </div>
+                <div class="glass-card rounded-b-xl p-6 grid md:grid-cols-2 gap-4">
+                    <div class="agent-card bg-slate-800/50 rounded-xl p-5 border border-gray-700" onclick="toggleDetail('a1')">
+                        <div class="flex items-start justify-between mb-3">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 bg-blue-500/20 rounded-lg flex items-center justify-center"><i class="fas fa-user-circle text-blue-400"></i></div>
+                                <div><h3 class="font-semibold">Citizen Profiling Agents</h3><p class="text-xs text-gray-400">市民画像智能体</p></div>
+                            </div>
+                            <i class="fas fa-chevron-down text-gray-500" id="icon-a1"></i>
+                        </div>
+                        <p class="text-sm text-gray-400">基于交互和历史数据构建动态市民画像，用于个性化服务</p>
+                        <div id="detail-a1" class="detail-panel mt-4 pt-4 border-t border-gray-700">
+                            <div class="text-sm text-gray-300 space-y-2">
+                                <p><strong class="text-blue-400">核心：</strong>整合咨询/投诉/办件历史，分析偏好、区域、问题类型</p>
+                                <p><strong class="text-blue-400">价值：</strong>老年人推荐语音，重复咨询直接给进度，高频用户推荐常用服务</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="agent-card bg-slate-800/50 rounded-xl p-5 border border-gray-700" onclick="toggleDetail('a2')">
+                        <div class="flex items-start justify-between mb-3">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 bg-blue-500/20 rounded-lg flex items-center justify-center"><i class="fas fa-comments text-blue-400"></i></div>
+                                <div><h3 class="font-semibold">Conversational Intake Agent</h3><p class="text-xs text-gray-400">对话式受理智能体</p></div>
+                            </div>
+                            <i class="fas fa-chevron-down text-gray-500" id="icon-a2"></i>
+                        </div>
+                        <p class="text-sm text-gray-400">通过聊天或语音捕获问题、投诉和服务请求，可与 IVR 集成</p>
+                        <div id="detail-a2" class="detail-panel mt-4 pt-4 border-t border-gray-700">
+                            <div class="text-sm text-gray-300 space-y-2">
+                                <p><strong class="text-blue-400">核心：</strong>识别意图、抽取关键信息、判断类型、转结构化</p>
+                                <p><strong class="text-blue-400">输出：</strong>事项类型、主题、区域、紧急程度、建议流转部门</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="agent-card bg-slate-800/50 rounded-xl p-5 border border-gray-700" onclick="toggleDetail('a3')">
+                        <div class="flex items-start justify-between mb-3">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 bg-blue-500/20 rounded-lg flex items-center justify-center"><i class="fas fa-route text-blue-400"></i></div>
+                                <div><h3 class="font-semibold">Virtual Visit Orchestrator</h3><p class="text-xs text-gray-400">虚拟到访编排智能体</p></div>
+                            </div>
+                            <i class="fas fa-chevron-down text-gray-500" id="icon-a3"></i>
+                        </div>
+                        <p class="text-sm text-gray-400">AI 语音/视频/聊天门户，路由到正确分支，支持手语</p>
+                        <div id="detail-a3" class="detail-panel mt-4 pt-4 border-t border-gray-700">
+                            <div class="text-sm text-gray-300 space-y-2">
+                                <p><strong class="text-blue-400">核心：</strong>统一服务门户，智能分流到区域/部门/渠道，无障碍支持</p>
+                                <p><strong class="text-blue-400">价值：</strong>减少误分流和重复咨询，解决"跑错窗口"</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="agent-card bg-slate-800/50 rounded-xl p-5 border border-gray-700" onclick="toggleDetail('a4')">
+                        <div class="flex items-start justify-between mb-3">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 bg-blue-500/20 rounded-lg flex items-center justify-center"><i class="fas fa-tags text-blue-400"></i></div>
+                                <div><h3 class="font-semibold">Topic Classifier Agent</h3><p class="text-xs text-gray-400">主题分类智能体</p></div>
+                            </div>
+                            <i class="fas fa-chevron-down text-gray-500" id="icon-a4"></i>
+                        </div>
+                        <p class="text-sm text-gray-400">把每个咨询归入对应业务域：许可、审批延迟、基础设施等</p>
+                        <div id="detail-a4" class="detail-panel mt-4 pt-4 border-t border-gray-700">
+                            <div class="text-sm text-gray-300 space-y-2">
+                                <p><strong class="text-blue-400">核心：</strong>自动主题打标，支撑检索、流转、统计</p>
+                                <p><strong class="text-blue-400">价值：</strong>整个系统的"主题主索引"，决定后续处理路径</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="mb-8">
+                <div class="section-header rounded-t-xl p-4 border-l-4 border-green-500">
+                    <h2 class="text-xl font-bold flex items-center gap-3"><i class="fas fa-brain text-green-400"></i>智能咨询与答复 <span class="text-sm font-normal text-gray-400">Smart Advisory & Response</span></h2>
+                    <p class="text-gray-400 text-sm mt-1 ml-8">智能答复层：找到正确答案并组织回复</p>
+                </div>
+                <div class="glass-card rounded-b-xl p-6 grid md:grid-cols-3 gap-4">
+                    <div class="agent-card bg-slate-800/50 rounded-xl p-5 border border-gray-700" onclick="toggleDetail('a5')">
+                        <div class="flex items-start justify-between mb-3">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 bg-green-500/20 rounded-lg flex items-center justify-center"><i class="fas fa-search text-green-400"></i></div>
+                                <div><h3 class="font-semibold">Knowledge Retrieval</h3><p class="text-xs text-gray-400">知识检索智能体</p></div>
+                            </div>
+                            <i class="fas fa-chevron-down text-gray-500" id="icon-a5"></i>
+                        </div>
+                        <p class="text-sm text-gray-400">检索公共知识、FAQ、服务流程和历史服务，与 CRM 集成</p>
+                        <div id="detail-a5" class="detail-panel mt-4 pt-4 border-t border-gray-700">
+                            <div class="text-sm text-gray-300 space-y-2">
+                                <p><strong class="text-green-400">核心：</strong>语义检索（非关键词），多源整合（FAQ/制度/工单/CRM）</p>
+                                <p><strong class="text-green-400">重要性：</strong>场景能否落地的关键，需要知识源齐全且检索准确</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="agent-card bg-slate-800/50 rounded-xl p-5 border border-gray-700" onclick="toggleDetail('a6')">
+                        <div class="flex items-start justify-between mb-3">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 bg-green-500/20 rounded-lg flex items-center justify-center"><i class="fas fa-pen-fancy text-green-400"></i></div>
+                                <div><h3 class="font-semibold">Response Generator</h3><p class="text-xs text-gray-400">回复生成智能体</p></div>
+                            </div>
+                            <i class="fas fa-chevron-down text-gray-500" id="icon-a6"></i>
+                        </div>
+                        <p class="text-sm text-gray-400">使用生成式 AI 形成上下文感知、与政策对齐的回复</p>
+                        <div id="detail-a6" class="detail-panel mt-4 pt-4 border-t border-gray-700">
+                            <div class="text-sm text-gray-300 space-y-2">
+                                <p><strong class="text-green-400">生成：</strong>简洁版/分步骤/含依据/多语言版本</p>
+                                <p><strong class="text-green-400">约束：</strong>RAG + 规则约束 + 审核机制，不裸生成</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="agent-card bg-slate-800/50 rounded-xl p-5 border border-gray-700" onclick="toggleDetail('a7')">
+                        <div class="flex items-start justify-between mb-3">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 bg-green-500/20 rounded-lg flex items-center justify-center"><i class="fas fa-user-headset text-green-400"></i></div>
+                                <div><h3 class="font-semibold">Escalation & Hand-off</h3><p class="text-xs text-gray-400">升级与转人工</p></div>
+                            </div>
+                            <i class="fas fa-chevron-down text-gray-500" id="icon-a7"></i>
+                        </div>
+                        <p class="text-sm text-gray-400">预测何时需要人工介入，路由请求并给人工坐席提供摘要和建议</p>
+                        <div id="detail-a7" class="detail-panel mt-4 pt-4 border-t border-gray-700">
+                            <div class="text-sm text-gray-300 space-y-2">
+                                <p><strong class="text-green-400">触发：</strong>问题复杂、情绪激烈、需人工判断、跨部门协调</p>
+                                <p><strong class="text-green-400">转交：</strong>对话摘要、历史记录、建议动作</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="mb-8">
+                <div class="section-header rounded-t-xl p-4 border-l-4 border-purple-500">
+                    <h2 class="text-xl font-bold flex items-center gap-3"><i class="fas fa-tasks text-purple-400"></i>主动支持与跟踪 <span class="text-sm font-normal text-gray-400">Proactive Support & Tracking</span></h2>
+                    <p class="text-gray-400 text-sm mt-1 ml-8">服务跟踪与运营层：预测情况、推荐动作、提升满意度</p>
+                </div>
+                <div class="glass-card rounded-b-xl p-6 grid md:grid-cols-3 gap-4">
+                    <div class="agent-card bg-slate-800/50 rounded-xl p-5 border border-gray-700" onclick="toggleDetail('a8')">
+                        <div class="flex items-start justify-between mb-3">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 bg-purple-500/20 rounded-lg flex items-center justify-center"><i class="fas fa-clock text-purple-400"></i></div>
+                                <div><h3 class="font-semibold">Status Predictor</h3><p class="text-xs text-gray-400">状态预测智能体</p></div>
+                            </div>
+                            <i class="fas fa-chevron-down text-gray-500" id="icon-a8"></i>
+                        </div>
+                        <p class="text-sm text-gray-400">预测申请或服务请求的解决时长，以及建议动作</p>
+                        <div id="detail-a8" class="detail-panel mt-4 pt-4 border-t border-gray-700">
+                            <div class="text-sm text-gray-300 space-y-2">
+                                <p><strong class="text-purple-400">预测：</strong>基于历史周期、当前阶段、事项类别、积压情况</p>
+                                <p><strong class="text-purple-400">输出：</strong>预计完成时间、当前卡点、建议下一步动作</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="agent-card bg-slate-800/50 rounded-xl p-5 border border-gray-700" onclick="toggleDetail('a9')">
+                        <div class="flex items-start justify-between mb-3">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 bg-purple-500/20 rounded-lg flex items-center justify-center"><i class="fas fa-magic text-purple-400"></i></div>
+                                <div><h3 class="font-semibold">Personalized Recommender</h3><p class="text-xs text-gray-400">个性化推荐智能体</p></div>
+                            </div>
+                            <i class="fas fa-chevron-down text-gray-500" id="icon-a9"></i>
+                        </div>
+                        <p class="text-sm text-gray-400">根据市民画像和意图，推荐下一步动作或相关市政服务</p>
+                        <div id="detail-a9" class="detail-panel mt-4 pt-4 border-t border-gray-700">
+                            <div class="text-sm text-gray-300 space-y-2">
+                                <p><strong class="text-purple-400">推荐：</strong>后续办理事项、相关服务入口、需补材料、适合渠道</p>
+                                <p><strong class="text-purple-400">价值：</strong>从被动响应升级为主动服务</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="agent-card bg-slate-800/50 rounded-xl p-5 border border-gray-700" onclick="toggleDetail('a10')">
+                        <div class="flex items-start justify-between mb-3">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 bg-purple-500/20 rounded-lg flex items-center justify-center"><i class="fas fa-smile text-purple-400"></i></div>
+                                <div><h3 class="font-semibold">Engagement & Satisfaction</h3><p class="text-xs text-gray-400">互动与满意度智能体</p></div>
+                            </div>
+                            <i class="fas fa-chevron-down text-gray-500" id="icon-a10"></i>
+                        </div>
+                        <p class="text-sm text-gray-400">利用 AI 衡量满意度，智能开展互动，确保较高的市民满意度评分</p>
+                        <div id="detail-a10" class="detail-panel mt-4 pt-4 border-t border-gray-700">
+                            <div class="text-sm text-gray-300 space-y-2">
+                                <p><strong class="text-purple-400">能力：</strong>识别情绪、评估体验、判断不满风险、触发调查</p>
+                                <p><strong class="text-purple-400">价值：</strong>识别体验差的渠道/事项/流程</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="mb-8">
+                <div class="section-header rounded-t-xl p-4 border-l-4 border-orange-500">
+                    <h2 class="text-xl font-bold flex items-center gap-3"><i class="fas fa-chart-pie text-orange-400"></i>反馈与洞察生成 <span class="text-sm font-normal text-gray-400">Feedback & Insights</span></h2>
+                    <p class="text-gray-400 text-sm mt-1 ml-8">管理分析层：交互记录转成可管理、可决策的洞察</p>
+                </div>
+                <div class="glass-card rounded-b-xl p-6 grid md:grid-cols-2 gap-4">
+                    <div class="agent-card bg-slate-800/50 rounded-xl p-5 border border-gray-700" onclick="toggleDetail('a11')">
+                        <div class="flex items-start justify-between mb-3">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 bg-orange-500/20 rounded-lg flex items-center justify-center"><i class="fas fa-wave-square text-orange-400"></i></div>
+                                <div><h3 class="font-semibold">Issue Pattern Detector</h3><p class="text-xs text-gray-400">问题模式识别智能体</p></div>
+                            </div>
+                            <i class="fas fa-chevron-down text-gray-500" id="icon-a11"></i>
+                        </div>
+                        <p class="text-sm text-gray-400">分析 100% 交互数据识别情绪、意图、趋势和重复问题，按地理区域标记</p>
+                        <div id="detail-a11" class="detail-panel mt-4 pt-4 border-t border-gray-700">
+                            <div class="text-sm text-gray-300 space-y-2">
+                                <p><strong class="text-orange-400">分析：</strong>情绪/意图/呼叫趋势/重复问题/地理标记</p>
+                                <p><strong class="text-orange-400">发现：</strong>问题暴增、区域投诉反复、满意度下降</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="agent-card bg-slate-800/50 rounded-xl p-5 border border-gray-700" onclick="toggleDetail('a12')">
+                        <div class="flex items-start justify-between mb-3">
+                            <div class="flex items-center gap-3">
+                                <div class="w-10 h-10 bg-orange-500/20 rounded-lg flex items-center justify-center"><i class="fas fa-lightbulb text-orange-400"></i></div>
+                                <div><h3 class="font-semibold">Insight Generator</h3><p class="text-xs text-gray-400">洞察生成智能体</p></div>
+                            </div>
+                            <i class="fas fa-chevron-down text-gray-500" id="icon-a12"></i>
+                        </div>
+                        <p class="text-sm text-gray-400">基于问题模式生成洞察，支持 ask-anything 聊天机器人用于趋势分析</p>
+                        <div id="detail-a12" class="detail-panel mt-4 pt-4 border-t border-gray-700">
+                            <div class="text-sm text-gray-300 space-y-2">
+                                <p><strong class="text-orange-400">输出：</strong>热点总结、趋势说明、重点分析、管理建议</p>
+                                <p><strong class="text-orange-400">交互：</strong>自然语言问答，如"最近30天增长最快的投诉主题"</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div id="flow" class="tab-content hidden">
+            <section class="mb-12">
+                <h2 class="text-2xl font-bold mb-6">业务流程全景</h2>
+                <div class="glass-card rounded-2xl p-8">
+                    <div class="space-y-8">
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center flex-shrink-0"><span class="font-bold">1</span></div>
+                            <div class="flex-1">
+                                <h3 class="font-semibold text-blue-400 mb-2">咨询受理阶段</h3>
+                                <p class="text-gray-400 text-sm mb-3">市民通过多渠道（语音、聊天、视频）发起咨询</p>
+                                <div class="bg-slate-800/50 rounded-lg p-4 text-sm">
+                                    <div class="flex flex-wrap gap-2">
+                                        <span class="px-3 py-1 bg-blue-500/20 text-blue-300 rounded-full text-xs">虚拟到访编排</span>
+                                        <span class="px-3 py-1 bg-blue-500/20 text-blue-300 rounded-full text-xs">对话式受理</span>
+                                        <span class="px-3 py-1 bg-blue-500/20 text-blue-300 rounded-full text-xs">市民画像更新</span>
+                                        <span class="px-3 py-1 bg-blue-500/20 text-blue-300 rounded-full text-xs">主题分类</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="w-0.5 h-8 bg-gradient-to-b from-blue-500 to-green-500 ml-5"></div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 bg-green-500 rounded-full flex items-center justify-center flex-shrink-0"><span class="font-bold">2</span></div>
+                            <div class="flex-1">
+                                <h3 class="font-semibold text-green-400 mb-2">智能答复阶段</h3>
+                                <p class="text-gray-400 text-sm mb-3">系统理解问题并检索知识库，生成准确回复</p>
+                                <div class="bg-slate-800/50 rounded-lg p-4 text-sm">
+                                    <div class="flex flex-wrap gap-2">
+                                        <span class="px-3 py-1 bg-green-500/20 text-green-300 rounded-full text-xs">知识检索</span>
+                                        <span class="px-3 py-1 bg-green-500/20 text-green-300 rounded-full text-xs">回复生成</span>
+                                        <span class="px-3 py-1 bg-green-500/20 text-green-300 rounded-full text-xs">转人工判断</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="w-0.5 h-8 bg-gradient-to-b from-green-500 to-purple-500 ml-5"></div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 bg-purple-500 rounded-full flex items-center justify-center flex-shrink-0"><span class="font-bold">3</span></div>
+                            <div class="flex-1">
+                                <h3 class="font-semibold text-purple-400 mb-2">主动支持与跟踪阶段</h3>
+                                <p class="text-gray-400 text-sm mb-3">持续跟踪案件状态，提供主动推荐和满意度管理</p>
+                                <div class="bg-slate-800/50 rounded-lg p-4 text-sm">
+                                    <div class="flex flex-wrap gap-2">
+                                        <span class="px-3 py-1 bg-purple-500/20 text-purple-300 rounded-full text-xs">状态预测</span>
+                                        <span class="px-3 py-1 bg-purple-500/20 text-purple-300 rounded-full text-xs">个性化推荐</span>
+                                        <span class="px-3 py-1 bg-purple-500/20 text-purple-300 rounded-full text-xs">满意度监控</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="w-0.5 h-8 bg-gradient-to-b from-purple-500 to-orange-500 ml-5"></div>
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 bg-orange-500 rounded-full flex items-center justify-center flex-shrink-0"><span class="font-bold">4</span></div>
+                            <div class="flex-1">
+                                <h3 class="font-semibold text-orange-400 mb-2">反馈与洞察阶段</h3>
+                                <p class="text-gray-400 text-sm mb-3">分析 100% 交互数据，生成管理洞察和决策建议</p>
+                                <div class="bg-slate-800/50 rounded-lg p-4 text-sm">
+                                    <div class="flex flex-wrap gap-2">
+                                        <span class="px-3 py-1 bg-orange-500/20 text-orange-300 rounded-full text-xs">问题模式识别</span>
+                                        <span class="px-3 py-1 bg-orange-500/20 text-orange-300 rounded-full text-xs">洞察生成</span>
+                                        <span class="px-3 py-1 bg-orange-500/20 text-orange-300 rounded-full text-xs">趋势分析</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="mb-12">
+                <h2 class="text-2xl font-bold mb-6">典型业务场景</h2>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="glass-card rounded-xl p-6">
+                        <h3 class="font-semibold mb-4 flex items-center gap-2"><i class="fas fa-question-circle text-teal-400"></i>市民咨询场景</h3>
+                        <div class="space-y-3 text-sm text-gray-400">
+                            <p><i class="fas fa-chevron-right text-teal-400 mr-2"></i>市民：我申请的许可证怎么还没下来？</p>
+                            <p><i class="fas fa-chevron-right text-teal-400 mr-2"></i>系统：识别用户身份 + 检索当前案件状态</p>
+                            <p><i class="fas fa-chevron-right text-teal-400 mr-2"></i>系统：预测完成时间 + 说明当前阶段</p>
+                            <p><i class="fas fa-chevron-right text-teal-400 mr-2"></i>系统：推荐后续可能需要的材料</p>
+                        </div>
+                    </div>
+                    <div class="glass-card rounded-xl p-6">
+                        <h3 class="font-semibold mb-4 flex items-center gap-2"><i class="fas fa-exclamation-triangle text-red-400"></i>投诉处理场景</h3>
+                        <div class="space-y-3 text-sm text-gray-400">
+                            <p><i class="fas fa-chevron-right text-red-400 mr-2"></i>市民：我们小区附近施工噪音太大</p>
+                            <p><i class="fas fa-chevron-right text-red-400 mr-2"></i>系统：自动分类为"基础设施/施工噪音"</p>
+                            <p><i class="fas fa-chevron-right text-red-400 mr-2"></i>系统：分派到对应市政部门</p>
+                            <p><i class="fas fa-chevron-right text-red-400 mr-2"></i>系统：记录情绪指标，后续跟踪满意度</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div id="data" class="tab-content hidden">
+            <section class="mb-12">
+                <h2 class="text-2xl font-bold mb-6">落地需要的数据</h2>
+                <div class="grid md:grid-cols-3 gap-6">
+                    <div class="glass-card rounded-xl p-6 border-l-4 border-blue-500">
+                        <h3 class="font-semibold mb-4 flex items-center gap-2"><i class="fas fa-user text-blue-400"></i>市民数据</h3>
+                        <ul class="space-y-2 text-sm text-gray-400">
+                            <li><i class="fas fa-check text-teal-400 mr-2"></i>基本信息（姓名、联系方式、区域）</li>
+                            <li><i class="fas fa-check text-teal-400 mr-2"></i>咨询历史记录</li>
+                            <li><i class="fas fa-check text-teal-400 mr-2"></i>投诉历史记录</li>
+                            <li><i class="fas fa-check text-teal-400 mr-2"></i>办件历史（服务记录）</li>
+                            <li><i class="fas fa-check text-teal-400 mr-2"></i>渠道偏好</li>
+                            <li><i class="fas fa-check text-teal-400 mr-2"></i>服务偏好</li>
+                        </ul>
+                    </div>
+                    <div class="glass-card rounded-xl p-6 border-l-4 border-green-500">
+                        <h3 class="font-semibold mb-4 flex items-center gap-2"><i class="fas fa-book text-green-400"></i>知识数据</h3>
+                        <ul class="space-y-2 text-sm text-gray-400">
+                            <li><i class="fas fa-check text-teal-400 mr-2"></i>对外知识库/FAQ</li>
+                            <li><i class="fas fa-check text-teal-400 mr-2"></i>办事指南和流程文档</li>
+                            <li><i class="fas fa-check text-teal-400 mr-2"></i>政策法规库</li>
+                            <li><i class="fas fa-check text-teal-400 mr-2"></i>历史案例库</li>
+                            <li><i class="fas fa-check text-teal-400 mr-2"></i>常见问题解答</li>
+                            <li><i class="fas fa-check text-teal-400 mr-2"></i>部门职责清单</li>
+                        </ul>
+                    </div>
+                    <div class="glass-card rounded-xl p-6 border-l-4 border-purple-500">
+                        <h3 class="font-semibold mb-4 flex items-center gap-2"><i class="fas fa-database text-purple-400"></i>业务数据</h3>
+                        <ul class="space-y-2 text-sm text-gray-400">
+                            <li><i class="fas fa-check text-teal-400 mr-2"></i>工单/案件数据</li>
+                            <li><i class="fas fa-check text-teal-400 mr-2"></i>CRM 客户数据</li>
+                            <li><i class="fas fa-check text-teal-400 mr-2"></i>服务记录</li>
+                            <li><i class="fas fa-check text-teal-400 mr-2"></i>处理效率数据</li>
+                            <li><i class="fas fa-check text-teal-400 mr-2"></i>满意度调查数据</li>
+                            <li><i class="fas fa-check text-teal-400 mr-2"></i>SLA 规则数据</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section class="mb-12">
+                <h2 class="text-2xl font-bold mb-6">能产出的价值</h2>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="glass-card rounded-xl p-6">
+                        <h3 class="font-semibold mb-4 flex items-center gap-2"><i class="fas fa-users text-teal-400"></i>市民体验价值</h3>
+                        <div class="space-y-3 text-sm text-gray-400">
+                            <div class="flex items-start gap-3">
+                                <span class="w-6 h-6 bg-teal-500/20 rounded flex items-center justify-center text-teal-400 text-xs">1</span>
+                                <p>7×24 小时服务，随时响应诉求</p>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <span class="w-6 h-6 bg-teal-500/20 rounded flex items-center justify-center text-teal-400 text-xs">2</span>
+                                <p>多渠道统一体验，无需重复说明</p>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <span class="w-6 h-6 bg-teal-500/20 rounded flex items-center justify-center text-teal-400 text-xs">3</span>
+                                <p>实时进度跟踪，全程透明</p>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <span class="w-6 h-6 bg-teal-500/20 rounded flex items-center justify-center text-teal-400 text-xs">4</span>
+                                <p>个性化推荐，主动服务</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="glass-card rounded-xl p-6">
+                        <h3 class="font-semibold mb-4 flex items-center gap-2"><i class="fas fa-chart-bar text-orange-400"></i>管理运营价值</h3>
+                        <div class="space-y-3 text-sm text-gray-400">
+                            <div class="flex items-start gap-3">
+                                <span class="w-6 h-6 bg-orange-500/20 rounded flex items-center justify-center text-orange-400 text-xs">1</span>
+                                <p>100% 交互数据分析，无死角洞察</p>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <span class="w-6 h-6 bg-orange-500/20 rounded flex items-center justify-center text-orange-400 text-xs">2</span>
+                                <p>自动识别热点问题和共性问题</p>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <span class="w-6 h-6 bg-orange-500/20 rounded flex items-center justify-center text-orange-400 text-xs">3</span>
+                                <p>趋势预警，提前发现系统性问题</p>
+                            </div>
+                            <div class="flex items-start gap-3">
+                                <span class="w-6 h-6 bg-orange-500/20 rounded flex items-center justify-center text-orange-400 text-xs">4</span>
+                                <p>数据驱动决策，支撑流程优化</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="mb-12">
+                <div class="glass-card rounded-2xl p-8">
+                    <h2 class="text-xl font-bold mb-6 text-center">量化价值预期</h2>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+                        <div>
+                            <div class="text-3xl font-bold stat-number mb-2">60%+</div>
+                            <div class="text-gray-400 text-sm">常见问题自动解答率</div>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-bold stat-number mb-2">50%+</div>
+                            <div class="text-gray-400 text-sm">人工成本降低</div>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-bold stat-number mb-2">40%+</div>
+                            <div class="text-gray-400 text-sm">问题识别准确率提升</div>
+                        </div>
+                        <div>
+                            <div class="text-3xl font-bold stat-number mb-2">30%+</div>
+                            <div class="text-gray-400 text-sm">市民满意度提升</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <div id="implementation" class="tab-content hidden">
+            <section class="mb-12">
+                <h2 class="text-2xl font-bold mb-6">实施关键要点</h2>
+                <div class="space-y-6">
+                    <div class="glass-card rounded-xl p-6 border-l-4 border-red-500">
+                        <h3 class="font-semibold mb-3 flex items-center gap-2"><i class="fas fa-exclamation-circle text-red-400"></i>数据质量与知识库建设</h3>
+                        <div class="text-sm text-gray-400 space-y-2">
+                            <p><i class="fas fa-star text-yellow-400 mr-2"></i>知识源必须齐全：FAQ、办事指南、政策法规、历史案例、CRM 数据</p>
+                            <p><i class="fas fa-star text-yellow-400 mr-2"></i>数据清洗和标准化是前提，垃圾进垃圾出</p>
+                            <p><i class="fas fa-star text-yellow-400 mr-2"></i>知识库需要持续维护和更新</p>
+                        </div>
+                    </div>
+                    <div class="glass-card rounded-xl p-6 border-l-4 border-yellow-500">
+                        <h3 class="font-semibold mb-3 flex items-center gap-2"><i class="fas fa-shield-alt text-yellow-400"></i>政策合规与风险控制</h3>
+                        <div class="text-sm text-gray-400 space-y-2">
+                            <p><i class="fas fa-star text-yellow-400 mr-2"></i>回复必须与政策对齐，不能裸生成</p>
+                            <p><i class="fas fa-star text-yellow-400 mr-2"></i>建立审核机制，关键问题必须人工确认</p>
+                            <p><i class="fas fa-star text-yellow-400 mr-2"></i>明确 AI 和人工的责任边界</p>
+                        </div>
+                    </div>
+                    <div class="glass-card rounded-xl p-6 border-l-4 border-blue-500">
+                        <h3 class="font-semibold mb-3 flex items-center gap-2"><i class="fas fa-plug text-blue-400"></i>系统集成与数据打通</h3>
+                        <div class="text-sm text-gray-400 space-y-2">
+                            <p><i class="fas fa-star text-yellow-400 mr-2"></i>与 CRM、工单系统、知识库深度集成</p>
+                            <p><i class="fas fa-star text-yellow-400 mr-2"></i>多渠道接入（电话、在线、App、公众号）</p>
+                            <p><i class="fas fa-star text-yellow-400 mr-2"></i>IVR 系统改造，支持智能路由</p>
+                        </div>
+                    </div>
+                    <div class="glass-card rounded-xl p-6 border-l-4 border-green-500">
+                        <h3 class="font-semibold mb-3 flex items-center gap-2"><i class="fas fa-graduation-cap text-green-400"></i>用户体验与持续优化</h3>
+                        <div class="text-sm text-gray-400 space-y-2">
+                            <p><i class="fas fa-star text-yellow-400 mr-2"></i>关注特殊人群（老年人、残障人士）的无障碍支持</p>
+                            <p><i class="fas fa-star text-yellow-400 mr-2"></i>建立反馈机制，持续训练模型</p>
+                            <p><i class="fas fa-star text-yellow-400 mr-2"></i>A/B 测试，不断优化交互体验</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="mb-12">
+                <h2 class="text-2xl font-bold mb-6">实施路线建议</h2>
+                <div class="glass-card rounded-2xl p-8">
+                    <div class="relative">
+                        <div class="absolute left-6 top-0 bottom-0 w-0.5 bg-gradient-to-b from-teal-500 to-orange-500"></div>
+                        <div class="space-y-8">
+                            <div class="flex items-start gap-4 relative">
+                                <div class="w-12 h-12 bg-teal-500 rounded-full flex items-center justify-center flex-shrink-0 z-10"><i class="fas fa-flag"></i></div>
+                                <div class="flex-1 pt-2">
+                                    <h3 class="font-semibold">第一阶段：基础建设（1-2 个月）</h3>
+                                    <p class="text-gray-400 text-sm mt-1">数据收集、知识库搭建、系统集成</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4 relative">
+                                <div class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center flex-shrink-0 z-10"><i class="fas fa-cog"></i></div>
+                                <div class="flex-1 pt-2">
+                                    <h3 class="font-semibold">第二阶段：核心能力（2-3 个月）</h3>
+                                    <p class="text-gray-400 text-sm mt-1">咨询受理、智能答复、基础工单流转</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4 relative">
+                                <div class="w-12 h-12 bg-purple-500 rounded-full flex items-center justify-center flex-shrink-0 z-10"><i class="fas fa-magic"></i></div>
+                                <div class="flex-1 pt-2">
+                                    <h3 class="font-semibold">第三阶段：增强能力（2-3 个月）</h3>
+                                    <p class="text-gray-400 text-sm mt-1">市民画像、状态预测、个性化推荐</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4 relative">
+                                <div class="w-12 h-12 bg-orange-500 rounded-full flex items-center justify-center flex-shrink-0 z-10"><i class="fas fa-chart-line"></i></div>
+                                <div class="flex-1 pt-2">
+                                    <h3 class="font-semibold">第四阶段：洞察优化（持续）</h3>
+                                    <p class="text-gray-400 text-sm mt-1">问题模式识别、洞察生成、持续优化</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="mb-12">
+                <h2 class="text-2xl font-bold mb-6">成功指标</h2>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="glass-card rounded-xl p-6">
+                        <h3 class="font-semibold mb-4 text-teal-400">运营指标</h3>
+                        <ul class="space-y-2 text-sm text-gray-400">
+                            <li><i class="fas fa-check text-green-400 mr-2"></i>首次解决率 (FCR) 提升</li>
+                            <li><i class="fas fa-check text-green-400 mr-2"></i>平均处理时间 (AHT) 降低</li>
+                            <li><i class="fas fa-check text-green-400 mr-2"></i>自动解答率提升</li>
+                            <li><i class="fas fa-check text-green-400 mr-2"></i>人工转接率降低</li>
+                        </ul>
+                    </div>
+                    <div class="glass-card rounded-xl p-6">
+                        <h3 class="font-semibold mb-4 text-orange-400">体验指标</h3>
+                        <ul class="space-y-2 text-sm text-gray-400">
+                            <li><i class="fas fa-check text-green-400 mr-2"></i>市民满意度评分 (CSAT)</li>
+                            <li><i class="fas fa-check text-green-400 mr-2"></i>净推荐值 (NPS)</li>
+                            <li><i class="fas fa-check text-green-400 mr-2"></i>投诉率降低</li>
+                            <li><i class="fas fa-check text-green-400 mr-2"></i>重复咨询率降低</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <footer class="border-t border-gray-700 py-8 mt-12">
+        <div class="max-w-7xl mx-auto px-4 text-center text-gray-500 text-sm">
+            <p>Digital Human & Citizens Insights Hub - 智能市民服务与洞察中枢</p>
+            <p class="mt-2">业务归属：Shared Services（Customer Experience）</p>
+        </div>
+    </footer>
+
+    <script>
+        function showTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.tab-btn').forEach(el => {
+                el.classList.remove('active');
+                el.classList.add('bg-gray-800');
+            });
+            document.getElementById(tabId).classList.remove('hidden');
+            event.target.classList.add('active');
+            event.target.classList.remove('bg-gray-800');
+        }
+
+        function toggleDetail(agentId) {
+            const detail = document.getElementById('detail-' + agentId);
+            const icon = document.getElementById('icon-' + agentId);
+            const card = detail.closest('.agent-card');
+            
+            if (detail.classList.contains('open')) {
+                detail.classList.remove('open');
+                icon.style.transform = 'rotate(0deg)';
+                card.classList.remove('active');
+            } else {
+                detail.classList.add('open');
+                icon.style.transform = 'rotate(180deg)';
+                card.classList.add('active');
+            }
+        }
+    </script>
+</body>
+</html>
